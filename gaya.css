@@ -1,0 +1,108 @@
+/* Tema profesional: biru gelap dan emas */
+* { box-sizing: border-box; }
+
+body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    line-height: 1.6;
+    color: #e6edf7;
+    background: #0b1626 linear-gradient(160deg, #132a4a, #0b1626 60%) fixed;
+    min-height: 100vh;
+}
+
+h1, h2 { line-height: 1.2; letter-spacing: -0.5px; }
+h1 {
+    margin: 0;
+    font-size: clamp(30px, 6vw, 52px);
+    text-align: center;
+    color: #fff;
+}
+h1::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 4px;
+    margin: 16px auto;
+    background: #f0bc4a;
+    border-radius: 2px;
+}
+main > p {
+    max-width: 620px;
+    margin: 0 auto 36px;
+    text-align: center;
+    color: #a9bbd6;
+}
+h2 { color: #f0bc4a; }
+
+ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 0 0 36px;
+    padding: 0;
+    list-style: none;
+}
+li a {
+    display: block;
+    padding: 24px 20px;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #fff;
+    background: #16304f;
+    border: 1px solid #294a73;
+    border-left: 5px solid #f0bc4a;
+    border-radius: 10px;
+    transition: transform .2s, background .2s, color .2s;
+}
+li a:hover, li a:focus-visible {
+    color: #0b1626;
+    background: #f0bc4a;
+    transform: translateY(-4px);
+}
+footer, main ~ p, main > nav ~ p {
+    padding-top: 20px;
+    text-align: center;
+    color: #a9bbd6;
+    border-top: 1px solid #294a73;
+}
+
+/* Form dan tabel di halaman pertemuan */
+form {
+    max-width: 520px;
+    padding: 28px;
+    color: #172b4d;
+    background: #fff;
+    border-top: 5px solid #f0bc4a;
+    border-radius: 12px;
+}
+input[type="text"], select, textarea {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 11px;
+    font: inherit;
+    border: 1px solid #9fb2c8;
+    border-radius: 6px;
+}
+button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: #16304f;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+button:hover { background: #294a73; }
+table { width: 100%; color: #172b4d; background: #fff; border-collapse: collapse; }
+th, td { padding: 10px; border: 1px solid #c9d6e4; }
+th { color: #fff; background: #16304f; }
+
+@media (prefers-reduced-motion: reduce) {
+    li a { transition: none; }
+}
