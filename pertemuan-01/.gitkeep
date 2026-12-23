@@ -1,0 +1,9 @@
+Get-ChildItem -Directory pertemuan-* | ForEach-Object {
+  $d = $_.FullName
+  if (!(Test-Path "$d\index.html") -and !(Test-Path "$d\index.php")) {
+    $li = Get-ChildItem $d -Filter *.html | ForEach-Object { "<li><a href='$([uri]::EscapeDataString($_.Name))'>$($_.BaseName)</a></li>" }
+    if (!$li) { $li = "<li>Belum ada halaman</li>" }
+    $isi = "<!DOCTYPE html><meta charset='UTF-8'><title>$($_.Name)</title><link rel='stylesheet' href='../gaya.css'><h1>$($_.Name)</h1><ul>$li</ul><p><a style='color:#f0bc4a' href='../'>Kembali</a></p>"
+    Set-Content "$d\index.html" -Value $isi -Encoding UTF8
+  }
+}
